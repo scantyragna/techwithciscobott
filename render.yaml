@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: python-clarity-bot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: MOMO_NUMBER
+        value: "0243812365"
+      - key: DATABASE_URL     # Postgres connection string (Neon/Supabase/Render)
+        sync: false
+      - key: BOT_TOKEN
+        sync: false
+      - key: ADMIN_ID
+        sync: false
+      - key: MOMO_NAME
+        sync: false
+      - key: COURSE_CHAT_ID
+        sync: false
+      - key: PRO_CHAT_ID
+        sync: false
+      - key: COURSE_LINK
+        sync: false
+      - key: PRO_LINK
+        sync: false
+      - key: SUPPORT_CONTACT
+        sync: false
